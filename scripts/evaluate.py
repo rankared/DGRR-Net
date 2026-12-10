@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
@@ -60,10 +61,25 @@ def patch_batches(core, df, partition, norm, variant, cfg, seed):
     yield from loader
 
 
+def deterministic_runtime():
+    """Same GPU settings as the executed inference (training runner's configure_runtime)."""
+    import torch
+    torch.use_deterministic_algorithms(True, warn_only=False)
+    torch.backends.cudnn.benchmark = False
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cuda.matmul.allow_tf32 = False
+    torch.backends.cudnn.allow_tf32 = False
+
+
 def main():
     a = parse()
+    # cuBLAS needs this before torch is imported, so re-launch if it is missing.
+    if os.environ.get("CUBLAS_WORKSPACE_CONFIG") != ":4096:8":
+        os.execvpe(sys.executable, [sys.executable, *sys.argv],
+                   {**os.environ, "CUBLAS_WORKSPACE_CONFIG": ":4096:8"})
     import torch
     from dgrr_net import core
+    deterministic_runtime()
 
     cfg = data.training_config()
     df = data.load_split(a.split, a.patches)
@@ -89,13 +105,15 @@ def main():
     seen = set()
     with torch.no_grad():
         for batch in patch_batches(core, df, a.partition, norm, variant, cfg, seed):
-            if model is not None:
-                x = batch["x"].to(next(model.parameters()).device)
+            if model is not None:  # as in the executed inference: all arithmetic on the GPU
+                dev = next(model.parameters()).device
+                x = batch["x"].to(dev, non_blocking=True)
+                base_dev = batch["srtm_bc"].to(dev, non_blocking=True)
                 with torch.autocast(device_type="cuda", dtype=torch.float16,
                                     enabled=cfg["amp"] and x.is_cuda):
                     yn = model(x)
-                residual = (yn.float() * float(norm["y_std"]) + float(norm["y_mean"])).cpu()
-                pred_all = batch["srtm_bc"] + residual
+                residual = yn.float() * float(norm["y_std"]) + float(norm["y_mean"])
+                pred_all = (base_dev + residual).cpu()
             for i, source in enumerate(batch["patch_file"]):
                 roi, pname = batch["roi_id"][i], Path(source).name
                 ref = batch["dep3"][i, 0].numpy()
