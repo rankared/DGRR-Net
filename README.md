@@ -66,7 +66,7 @@ zenodo/
 
 Check the release against the deposit, re-scoring the 15 three-seed checkpoints, calibrated
 SRTM and the six null surfaces on the test patches, and recomputing the 158 paired tests
-(about 15 minutes on a T4):
+(about 25 minutes on a T4):
 
 ```bash
 python scripts/verify_release.py --deposit zenodo/ --patches data/patches --out verify/

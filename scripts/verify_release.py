@@ -13,7 +13,7 @@ Checks, in order:
   3. the 15 three-seed checkpoints, calibrated SRTM and the six null surfaces, re-scored on
      the 25 test patches with this release's code, reproduce pooled_metrics_test.csv;
   4. scripts/paired_tests.py reproduces results/paired_tests_158.csv.
-Steps 3 needs a CUDA GPU for the 15 checkpoints (about 10 minutes on a T4); use
+Step 3 needs a CUDA GPU for the 15 checkpoints (about 25 minutes in all on a T4); use
 --skip-models to run the CPU-only checks.
 """
 from __future__ import annotations
