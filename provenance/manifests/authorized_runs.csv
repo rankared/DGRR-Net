@@ -1,0 +1,16 @@
+run_id,variant,seed,experiment
+E2c_seed42,E2c,42,P2
+no_optical_seed42,no_optical,42,P1
+no_derivatives_seed42,no_derivatives,42,P1
+E2a_seed42,E2a,42,P2
+E2b_seed42,E2b,42,P2
+E2c_seed123,E2c,123,P2
+no_optical_seed123,no_optical,123,P1
+no_derivatives_seed123,no_derivatives,123,P1
+E2a_seed123,E2a,123,P2
+E2b_seed123,E2b,123,P2
+E2c_seed2026,E2c,2026,P2
+no_optical_seed2026,no_optical,2026,P1
+no_derivatives_seed2026,no_derivatives,2026,P1
+E2a_seed2026,E2a,2026,P2
+E2b_seed2026,E2b,2026,P2

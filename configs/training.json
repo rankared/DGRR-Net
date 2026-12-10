@@ -1,0 +1,43 @@
+{
+  "amp": true,
+  "base_channels": 32,
+  "batch_size": 2,
+  "checkpoint": "minimum pooled validation elevation MAE; exact ties earliest epoch; no test scoring during training",
+  "drop_last": false,
+  "dropout": 0.05,
+  "epochs": 80,
+  "eta_min": 1e-05,
+  "gradient_clip_norm": 5.0,
+  "lambda_slope": 0.5,
+  "learning_rate": 0.001,
+  "num_workers": 0,
+  "optimizer": "AdamW",
+  "runtime_used": {
+    "cublas_workspace": ":4096:8",
+    "cuda": "13.0",
+    "cudnn": 92801,
+    "cudnn_benchmark": false,
+    "cudnn_deterministic": true,
+    "deterministic": true,
+    "gpu": "Tesla T4",
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "scipy": "1.16.3",
+    "tf32_cudnn": false,
+    "tf32_matmul": false,
+    "torch": "2.14.1+cu130"
+  },
+  "scheduler": "CosineAnnealingLR",
+  "support": {
+    "test_aspect": 1441158,
+    "test_elevation": 1627964,
+    "test_hydrology": 1438170,
+    "test_terrain": 1602514,
+    "val_aspect": 1499731,
+    "val_elevation": 1764644,
+    "val_terrain": 1737134
+  },
+  "train_shuffle": true,
+  "weight_decay": 0.0001
+}
