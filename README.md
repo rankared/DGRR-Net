@@ -1,219 +1,120 @@
 # DGRR-Net
 
-DGRR-Net is the public reproducibility package for dual-scale terrain-aware
-residual refinement of SRTM elevation using terrain derivatives and NAIP
-optical information on a 1 m target grid.
+Code for *DGRR-Net: derivative-guided refinement of SRTM with NAIP imagery for elevation
+accuracy and drainage-line extraction* (European Journal of Remote Sensing, under review).
 
-The GitHub repository contains executable methodology. The companion Zenodo
-deposit contains the frozen checkpoint and supporting evidence used for the
-manuscript.
-
-## Proposed model
-
-The proposed model is `E2cDualScaleResidualUNet`.
-
-- Input channels: 11
-- Parameters: 3,807,489
-- Base channels: 32
-- Normalization: GroupNorm
-- Activation: SiLU
-- Decoder upsampling: bilinear
-- Dropout: 0.05
-- Output: normalized residual elevation correction
-
-The eleven model inputs are:
-
-1. globally normalized bias-corrected SRTM
-2. patch-local normalized SRTM
-3. dz/dx
-4. dz/dy
-5. Laplacian
-6. NAIP red
-7. NAIP green
-8. NAIP blue
-9. NAIP NIR
-10. NDWI-like index
-11. NDVI-like index
-
-The manuscript global-only ablation is `E2aPlainResidualUNet`.
-
-## Protocol-A split
-
-The frozen supporting-data deposit contains 213 accepted patches:
-
-- 107 training
-- 27 validation
-- 25 test
-- 54 unused spatial-buffer patches
-
-Patch size is 256 x 256 pixels.
-
-Stride is 128 pixels.
-
-Minimum valid ratio is 0.95.
-
-The split is spatially x-blocked within each ROI with buffer columns.
-
-## Repository structure
-
-DGRR-Net/
-- configs/
-- src/
-- scripts/
-- README.md
-- LICENSE
-- THIRD_PARTY_DATA.md
-- requirements.txt
-- environment_snapshot.json
-- source_provenance.json
-- SOURCE_SHA256SUMS.txt
-
-## Installation
-
-Python 3.10 or newer is recommended.
-
-Install dependencies:
-
-    python -m pip install -r requirements.txt
-
-Run commands from the repository root.
-
-## Verify the released checkpoint without raw patches
-
-    python -m scripts.verify_release --support-dir /path/to/DGRR-Net_supporting_data
-
-This verifies:
-
-- checkpoint SHA-256
-- Protocol-A split counts
-- E2c architecture parameter count
-- strict checkpoint loading
-- selected epoch
-- 11-channel forward pass
-
-## Reconstructing study inputs
-
-Raw SRTM, USGS 3DEP, and NAIP rasters are not redistributed.
-
-The public preprocessing implementation contains the frozen Phase-5 multi-ROI
-workflow.
-
-Aligned source stacks use the following band order:
-
-1. SRTM
-2. USGS 3DEP
-3. NAIP red
-4. NAIP green
-5. NAIP blue
-6. NAIP NIR
-
-Patch preparation can be run with:
-
-    python -m scripts.prepare_data         --stack-dir /path/to/aligned_stacks         --output-dir /path/to/patches         --inventory-csv /path/to/patch_inventory.csv         --split-csv /path/to/protocol_a_split.csv
-
-## Verify using reconstructed real patches
-
-    python -m scripts.verify_release         --support-dir /path/to/DGRR-Net_supporting_data         --patch-root /path/to/patches
-
-## Evaluate the released checkpoint
-
-    python -m scripts.evaluate_model         --support-dir /path/to/DGRR-Net_supporting_data         --patch-root /path/to/patches         --split test
-
-The released E2c checkpoint has:
-
-- selected epoch: 63
-- SHA-256:
-  e85cf834cbe50bb356a4021980f9fe7f642b3966af44471e42a2cc57acc985a8
-
-The release audit reproduced the frozen 25-patch elevation benchmark.
-
-## Reproduce statistical tests
-
-The manuscript paired statistical analysis can be reproduced without the
-original raster data:
-
-    python -m scripts.reproduce_statistics         --support-dir /path/to/DGRR-Net_supporting_data
-
-The released per-patch table reproduces all 27 planned E2c comparisons,
-including:
-
-- two-sided Wilcoxon signed-rank tests
-- Holm-adjusted p-values
-- paired rank-biserial effect sizes
-- standardized paired effect sizes
-- ROI-stratified bootstrap confidence intervals
-
-## Hydrological evaluation
-
-The public implementation includes:
-
-- Priority-Flood depression conditioning
-- deterministic D8 routing
-- flow accumulation
-- sink metrics
-- tolerance-based stream F1
-
-Hydrological evaluation is patch-internal. Flow entering from outside each
-patch is not represented, so these results should not be interpreted as
-full-catchment hydrological simulation.
-
-## Vertical calibration scope
-
-The benchmark uses one constant SRTM vertical correction estimated within
-each complete study ROI before spatial partitioning.
-
-The reported results should therefore be interpreted as refinement of an
-ROI-calibrated coarse DEM.
-
-Deployment to an unseen region requires an external or
-reference-independent vertical-calibration strategy.
-
-## Benchmark evidence
-
-The companion supporting-data deposit contains:
-
-- frozen E2c checkpoint
-- Protocol-A split
-- study-area metadata
-- training normalization statistics
-- per-patch test metrics
-- paired statistical results
-- primary manuscript benchmark
-- compact extended comparison
-
-SGNet-DEM is not assigned a frozen-test numerical result because the audited
-Phase-9D record documents completed training but no authorized frozen test
-evaluation.
-
-## Raw source data
-
-See `THIRD_PARTY_DATA.md`.
-
-Raw SRTM, 3DEP, and NAIP products are not redistributed.
-
-## Source provenance
-
-`source_provenance.json` records the frozen notebook/source lineage from
-which the public implementation was recovered.
-
-## License
-
-Repository software is released under the MIT License.
-
-The companion Zenodo supporting-data deposit has a separate CC BY 4.0
-license notice.
-
-Third-party source products retain their provider terms.
+DGRR-Net is a residual U-Net that refines lidar-calibrated SRTM to 1 m using terrain
+derivatives and NAIP imagery. It was trained and evaluated against USGS 3DEP lidar in four
+Texas regions (Austin, Dallas, Houston and San Antonio).
+
+**Data, trained models and results:** https://doi.org/10.5281/zenodo.25044551
+(split, region metadata, normalization statistics, all 24 checkpoints with configurations and
+training histories, per-patch and pooled metrics, and the 158 paired tests).
+
+Release v2.0.0 is the code behind the article's results. It replaces v1.0.0 and v1.0.1,
+which covered an earlier single-seed version of the experiments.
+
+## Contents
+
+| Path | What it does |
+|---|---|
+| `scripts/prepare_data.py`, `src/preprocessing.py` | Builds the 256 m patches from SRTM, 3DEP and NAIP stacks exported from Google Earth Engine |
+| `scripts/train_dgrr_net.py` | Trains DGRR-Net, a conditioning variant or an input ablation for one seed |
+| `scripts/evaluate.py` | Scores a checkpoint, calibrated SRTM or a null surface on the validation or test patches |
+| `scripts/paired_tests.py` | Recomputes the 158 paired tests from the per-patch test metrics |
+| `scripts/verify_release.py` | Checks this release against the Zenodo deposit |
+| `dgrr_net/` | Model, data pipeline, losses, training step, evaluator and null surfaces |
+| `configs/` | Training settings, the 15 three-seed runs and the SHA-256 of every patch |
+| `baselines/` | Trainers of the seven learned baselines and the two single-seed variants |
+| `provenance/` | The scripts that produced the deposited results, with their run manifests |
+
+`PROVENANCE.md` shows how each file was tied to the deposited results, by recorded
+SHA-256 or by matching saved outputs, and maps the internal run labels to the article's names.
+
+## Setup
+
+Python 3.13 and a CUDA GPU (the article used an NVIDIA Tesla T4 on Google Colab).
+
+```bash
+pip install -r requirements.txt
+```
+
+The article's runs used torch 2.14.1 with CUDA 13.0, numpy 2.4.6, pandas 2.2.3 and scipy 1.16.3
+(`configs/training.json`, `runtime_used`). Other versions run the code but may not reproduce
+the checkpoints bit for bit.
+
+## Data
+
+SRTM (`USGS/SRTMGL1_003`), USGS 3DEP 1 m (`USGS/3DEP/1m`) and NAIP (`USDA/NAIP/DOQQ`) are
+public and are not redistributed (`THIRD_PARTY_DATA.md`). `scripts/prepare_data.py` builds the
+patches from the exported stacks; the expected SHA-256 of every patch is in
+`configs/patch_sha256.csv`.
+
+Download the Zenodo deposit and unzip its folders side by side:
+
+```
+zenodo/
+  split/split.csv
+  metadata/roi_metadata.csv
+  normalization/normalization.json
+  checkpoints/*.pt, *_config.json, *_training_history.csv
+  results/*.csv, validation_decisions.json, figures/
+  SHA256SUMS.txt
+```
+
+## Reproduce the results
+
+Check the release against the deposit, re-scoring the 15 three-seed checkpoints, calibrated
+SRTM and the six null surfaces on the test patches, and recomputing the 158 paired tests
+(about 25 minutes on a T4):
+
+```bash
+python scripts/verify_release.py --deposit zenodo/ --patches data/patches --out verify/
+```
+
+Train one model:
+
+```bash
+python scripts/train_dgrr_net.py --model dgrr_net --seed 42 \
+  --split zenodo/split/split.csv --patches data/patches \
+  --normalization zenodo/normalization/normalization.json --out runs/
+```
+
+Models: `dgrr_net`, `global_only_conditioning`, `local_only_conditioning`, `without_naip`,
+`without_terrain_derivatives`; seeds 42, 123 and 2026 (`configs/runs.csv`).
+
+Score a checkpoint, calibrated SRTM or a null surface:
+
+```bash
+python scripts/evaluate.py --surface checkpoint --checkpoint runs/dgrr_net_seed42/best_model.pt \
+  --split zenodo/split/split.csv --patches data/patches \
+  --normalization zenodo/normalization/normalization.json --partition test --out eval/dgrr_net_seed42
+python scripts/evaluate.py --surface gaussian_srtm_sigma_2m ...   # or calibrated_srtm, flat_surface
+```
+
+Recompute the paired tests:
+
+```bash
+python scripts/paired_tests.py --per-patch zenodo/results/per_patch_metrics_test.csv --out paired_tests_158.csv
+```
+
+## Where the article's numbers come from
+
+| Article | Deposit file | Code |
+|---|---|---|
+| Tables 5–7, S7, S8 (pooled test metrics) | `results/pooled_metrics_test.csv` | `scripts/evaluate.py` |
+| Table S9 (per region) | `results/per_region_metrics.csv` | `scripts/evaluate.py` |
+| Tables S11–S15 (paired tests) | `results/paired_tests_158.csv` | `scripts/paired_tests.py` |
+| Table S4, validation decisions | `results/validation_decisions.json`, `results/per_patch_metrics_val.csv` | `scripts/evaluate.py --partition val` |
+| Table S10 (single-seed variants) | `results/single_seed_variants_test_metrics.csv` | `baselines/single_seed_variants/` |
+| Figures 5 and 6 | `results/figures/figure_patches.npz` | |
+
+## Licence
+
+The code in this repository is released under the MIT licence (`LICENSE`), except the adapted
+third-party baselines in `baselines/fdsr/` and `baselines/dctnet/`, which keep their upstream
+terms (`THIRD_PARTY_CODE.md`). The Zenodo deposit is CC BY 4.0.
 
 ## Citation
 
-Article citation: pending final bibliographic record.
-
-GitHub repository: https://github.com/rankared/DGRR-Net
-
-Zenodo DOI: 10.5281/zenodo.22942515
-
-DOI URL: https://doi.org/10.5281/zenodo.22942515
-
-The Zenodo DOI is reserved for the companion supporting-data record and
-will resolve after that record is published.
+Please cite the article and the data deposit (https://doi.org/10.5281/zenodo.25044551).

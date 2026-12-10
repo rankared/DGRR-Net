@@ -1,0 +1,221 @@
+{
+  "P1": {
+    "channels": 11,
+    "control": "fresh E2c from P2 with matching seed",
+    "decision": "component helps on a specified validation metric only if full E2c is strictly better than its ablation on that same metric for all three matched seeds; primary MAE lower, secondary pooled stream F1 at 1000 m2 higher; no switching metric by seed; report both and all test results descriptively; mixed effects or ties are inconclusive; no significance across 3 seeds claimed",
+    "layout": [
+      "global_normalized_srtm",
+      "patch_local_normalized_srtm",
+      "dzdx",
+      "dzdy",
+      "laplacian",
+      "naip_R",
+      "naip_G",
+      "naip_B",
+      "naip_NIR",
+      "ndwi_like",
+      "ndvi_like"
+    ],
+    "masking": "constant zero AFTER normalization; same full-channel validity masks, raw S residual bypass, targets and architecture; tests require excluded channels exact zero and retained channels exact equality; inactive input weights do not constitute effective input capacity",
+    "new_runs": 6,
+    "parameter_count": 3807489,
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "variants": {
+      "no_derivatives": {
+        "zero_indices": [
+          2,
+          3,
+          4
+        ]
+      },
+      "no_optical": {
+        "zero_indices": [
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      }
+    }
+  },
+  "P2": {
+    "decision": "compare mean validation MAE; if relative gap <0.1% of lower MAE, treat as practical tie for selection, break by lower mean validation legacy slope MAE, then lower parameter count, then fixed lexical ID; do not claim statistical equivalence or superiority from three seeds; report raw ordering even inside tie band",
+    "historical_seed42": "separate anchor only; no mixing with current three-seed primary comparisons",
+    "new_runs": 9,
+    "report": "per-seed values, mean and sample SD (ddof=1), matched differences; test outcomes descriptive for variant selection",
+    "seeds": [
+      42,
+      123,
+      2026
+    ],
+    "variants": {
+      "E2a": {
+        "channels": 10,
+        "elevation": "global",
+        "parameters": 3807169
+      },
+      "E2b": {
+        "channels": 10,
+        "elevation": "patch-local",
+        "parameters": 3807169
+      },
+      "E2c": {
+        "channels": 11,
+        "elevation": "global+patch-local",
+        "parameters": 3807489
+      }
+    }
+  },
+  "P3": {
+    "archive_manifest": "phase10_0B4_R2/attempt_20261206T120655204172Z/phase10_0B4_R2_parity_manifest.json",
+    "control": "historical E2c archived Phase7A",
+    "evaluation": "frozen 25 paired test patch identities; common Phase7C physical terrain and Phase7D hydrology; reference fields fixed, candidate fields freshly routed and cast to historical precision; report pooled, per-patch, per-ROI; no forward passes",
+    "holm_family": "4 comparators x 6 metrics = 24 tests; secondary tests in separately declared families before evaluation",
+    "models": [
+      "srcnn_dem",
+      "edsr_lite_dem",
+      "pix2pix_dem_optical",
+      "rrdb_gan_lite_dem"
+    ],
+    "new_runs": 0,
+    "primary_paired_metrics": [
+      "elevation_mae",
+      "slope_rmse_deg",
+      "laplacian_rmse",
+      "stream_f1_tol2_1000m2",
+      "log10_flow_rmse",
+      "d8_agreement"
+    ]
+  },
+  "P4": {
+    "disclosure": "retrospective validation-only width choice on an already studied test benchmark; not blind prospective evaluation",
+    "new_runs": 0,
+    "scope": "patch-local Gaussian applied to calibrated SRTM; same mask and frozen evaluator; exact historical kernel implementation pending source gate; do not infer it from reported results",
+    "selection": "lowest pooled validation elevation MAE, tie exact -> smaller sigma; one width for every test metric; full sweep descriptive only",
+    "widths_m": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ]
+  },
+  "P5": {
+    "checkpoint": "historical E2c epoch63",
+    "conditions": [
+      "full_roi_offset_archived_anchor",
+      "training_only_roi_offset",
+      "zero_offset"
+    ],
+    "interpretation": "fixed-checkpoint distribution-shift sensitivity, not retraining or reference-free operational validation",
+    "new_runs": 0,
+    "offset": "original estimator/sign to be verified; per-ROI unique union of valid training-patch pixels only for training-only offset; no duplicate weight from overlapping patches; zero offset on raw aligned SRTM",
+    "preprocessing": "recompute every dependent channel and raw S bypass using original ROI-level preprocessing, same frozen Phase5 normalization (do not fit on changed val/test); masks paired with historical support, report any unavailable coverage and block silent support drift",
+    "selection": "none; all conditions reported"
+  },
+  "P6": {
+    "comparison": "same heldout test patches; report folds separately and combined pixel-weighted results; separate protocol, no direct claim that changes arise solely from transfer because calibration/training size also change",
+    "gate": "pending raw-input and leakage-proof implementation; do not train before gate",
+    "heldout_rois": [
+      "austin_waller_creek",
+      "dallas_trinity_river",
+      "houston_buffalo_bayou",
+      "san_antonio_river"
+    ],
+    "new_runs": 4,
+    "normalization": "fit only fold training examples using recovered Phase5 convention; no full pooled norm; source-only inference validity and patch-local normalization, reference only for evaluation mask/metrics",
+    "seed": 42,
+    "test": "original Protocol-A test patches of held-out ROI only; all its other patches excluded; other-region test and buffers excluded",
+    "train": "original train patches of other three ROIs only",
+    "training_roi_calibration": "offsets fit separately per training ROI using unique union of training pixels; heldout offset pooled estimator on training-region unique pixels only (same historical estimator, no heldout reference); validation other-region uses its training-only offset",
+    "validation": "original val patches of other three ROIs only"
+  },
+  "common": {
+    "calibration_disclosure": "full ROI reference calibration includes later held-out pixels for P1-P4 and P5 full-ROI anchor; P6 separate protocol",
+    "counts": {
+      "test": 25,
+      "train": 107,
+      "unused_buffer": 54,
+      "val": 27
+    },
+    "normalization": "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase5_multiroi_b4b_crossroi/models/A_pooled_multiroi_spatial_B4b_lambda0p25/norm_stats.json",
+    "normalization_sha256": "d7694bce0d6456327ed4cb057b3e391647eec854f3880ff1c94e5949089620ff",
+    "source_hashes": {
+      "e2a_phase6": "6e347ed8b9d995c8fc412abc81bbcf91f131487c069023ad27c67091a425ca53",
+      "e2a_phase7": "3ebd27b19c4efed8b42292b2436b6eb27b0920b0fe960a17a1db1cdf56f1a9a5",
+      "e2b": "087e159463bc221533239548e00d219ca675eeab28a2839f3e5d2dbe4040b28e",
+      "e2c_phase7": "ce8a1ad131a499d242aab9dfb09be7028a89fc0f4e064ff5d5fa9b44d07b8efa",
+      "e2c_train": "5c1b8ba887bd371086920417fc3d26c59791800769e731f99bc0be8686e1ba42",
+      "hydrology": "9ac523964809be373c00a44486a027621126c6267e43cb9c26bd45cd3c2ab6f5",
+      "terrain": "d90c11c4469dd3fc347dbf14c8f8375d11d9208ec4467cfad6f64b435bfa6235"
+    },
+    "split": "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase5_multiroi_b4b_crossroi/splits/phase5_protocolA_pooled_multiroi_spatial_split.csv",
+    "split_sha256": "7bcb1b3433c8edb5b3d18ebe555ccdead684810cc18f22c7ba84adc7f55a8d91",
+    "support": {
+      "test_aspect": 1441158,
+      "test_elevation": 1627964,
+      "test_hydrology": 1438170,
+      "test_terrain": 1602514,
+      "val_aspect": 1499731,
+      "val_elevation": 1764644,
+      "val_terrain": 1737134
+    },
+    "test_policy": "historical test outcomes already known; no additional test-based hyperparameter/checkpoint/width selection; lock all new choices before new test evaluation",
+    "training": {
+      "amp": true,
+      "base_channels": 32,
+      "batch_size": 2,
+      "checkpoint": "minimum pooled validation elevation MAE; exact ties earliest epoch; no test scoring during training",
+      "determinism": "new common runtime: require deterministic algorithms, cudnn benchmark false; implementation preflight required",
+      "drop_last": false,
+      "dropout": 0.05,
+      "epochs": 80,
+      "eta_min": 1e-05,
+      "gradient_clip_norm": 5.0,
+      "lambda_slope": 0.5,
+      "learning_rate": 0.001,
+      "num_workers": 0,
+      "optimizer": "AdamW",
+      "scheduler": "CosineAnnealingLR",
+      "seed_policy": "same three seeds across five configurations; seed Python/NumPy/Torch/CUDA and loader generator; record initialization and order",
+      "source": "Phase6 E2c cell63 common loop, verified model variants; historical E2a original loop not recovered",
+      "train_shuffle": true,
+      "weight_decay": 0.0001
+    }
+  },
+  "open_implementation_gates": {
+    "calibration": "Recover native aligned raw SRTM, original offset estimator/sign, ROI masks, derivative and spectral preprocessing; prove reconstruction of archived calibrated inputs. Freeze numerical estimator and validity rules before P5/P6. No guessed offset or patch-edge derivative substitutions.",
+    "common_runner": "Extract and review Phase-6 cell63 training loop; common E2a/E2b/E2c runner uses verified architecture and dataset variants; no claim of recovering original E2a training loop. Validate loss, channels, seeds, deterministic settings, checkpointing, and synthetic one-step update before any real run.",
+    "e2a_archive": "Historical E2a official map precision and archive identity remain unresolved; historical pooled metrics reproduced. Not required for new common-runner training, but required before claiming official map parity or including historical E2a maps in new matched analyses.",
+    "loro": "Build fold-specific calibration, preprocessing and normalization with no held-out reference use; training-only union mask, source-only inference validity, test reference used for scoring only. Audit lineage and no leakage before P6.",
+    "runtime": "Pin actual software versions and GPU for all 15 runs; fresh process deterministic preflight (CUBLAS_WORKSPACE_CONFIG before CUDA, deterministic algorithms, benchmark disabled). If unsupported, block; do not silently change setting. Historical inference parity does not establish training parity.",
+    "smoothing": "Recover historical Gaussian null-baseline implementation and verify masks, border mode, truncate, precision and prior numerical anchors before freeze of executable P4. No choice based on new test outcomes.",
+    "unified_evaluator": "Extract verified Phase7A/C/D numeric functions and verify adapter on archived anchors; reconcile Phase7F aspect support, slope STD definitions, and pooled versus paired 16 m values before combining historical tables. Validate exact hydrology casting and full support. Statistical code independently reviewed before use."
+  },
+  "proposed_changes": [
+    "15 new P1/P2 runs instead of 12 to avoid runtime/runner confounding",
+    "seeds 42,123,2026",
+    "fixed capacity normalized-zero ablations rather than physical channel removal",
+    "validation-only width selection by elevation MAE",
+    "P6 uses original heldout test subset and training-region offset transfer; fold normalization refit",
+    "practical tie is not statistical equivalence",
+    "retrospective benchmark disclosure",
+    "new common training determinism policy; historical results separate"
+  ],
+  "schema": "phase10-design-registry-v1",
+  "scope": "Protocol-A ROI-calibrated SRTM refinement on 1m grid; 25 historical test patches; not an independent previously unseen benchmark",
+  "statistics": {
+    "reporting": "pooled values pixel-weighted or original contingency-based hydrology aggregation; paired effects unweighted patch differences; do not equate these aggregates",
+    "undefined": "no imputation; record undefined per-patch metrics and actual paired n; declare metric-specific empty-stream convention from exact evaluator before scoring",
+    "unit": "paired spatial test patch, not pixel; positive effect oriented toward DGRR-Net; two-sided Wilcoxon signed-rank, zero_method=wilcox; all-zero differences p=1; Holm within declared families; rank-biserial based on nonzero signed ranks; ROI-stratified paired bootstrap 10000 draws, seed=2026, percentile 95% CI of unweighted mean patch difference; disclose overlapping within-split patches and four ROIs, patch-level inference conditional, no spatial independence claim; report ROI-level effects and nonoverlap sensitivity as descriptive"
+  },
+  "status": "DESIGN_REGISTERED_PENDING_IMPLEMENTATION_GATES",
+  "total_new_training_runs": 19,
+  "training_authorized": false
+}

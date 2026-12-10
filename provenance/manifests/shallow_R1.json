@@ -1,0 +1,40 @@
+{
+  "P3b_complete": false,
+  "P4_P5_deferred": true,
+  "baseline_models": 1,
+  "checkpoint_selection_changed": false,
+  "failed_gates": [],
+  "historical_hydro_fields_verified": 100,
+  "historical_masks_verified": 25,
+  "historical_numeric_sha256": "13dfdc82cb869b042a716d2f9e6c70e5a4d5acd8427125fe132f3e24e66bd776",
+  "historical_source_sha256": "471be9400e2a7bd298708c1cfa582ce3049cb079721b7c6d54f7582257c65469",
+  "holm_consolidation_pending": true,
+  "model_inference_performed": false,
+  "output_sha256": {
+    "evaluation_contract.json": "1040fae7fe0867273f1773f0428a506cf4d87684dc5a74cfb99a6be7612fa285",
+    "executed_evaluation.py": "17c3a55e621bcce7b93f3451078bf88ba7e3f856e4b30ecc9498af1dee8807cd",
+    "gate_results.csv": "8b4c06bfcceeec58cd1c31ccd51382481671ba9a0499136cd455c56c8aa84bab",
+    "historical_elevation_parity.csv": "a9fbbacda44353ee83d49a0dabdfc51ad1aa1f25b259967f75b6c76623cca1dc",
+    "historical_hydro_array_parity.csv": "61a326277e946173de95dd1afacf5c703bc6c9b49debe61e4fa4b068e22a2153",
+    "historical_hydro_mask_parity.csv": "26376954e321dbf16e9e303580c94183c9f25bccf1dedbd607edb0b9189164c4",
+    "historical_phase7FC_numeric.py": "13dfdc82cb869b042a716d2f9e6c70e5a4d5acd8427125fe132f3e24e66bd776",
+    "input_registry.json": "be1d94ab72bd34682dfec221b333551688a21b12be6dc11aceef94b148ae9c13",
+    "paired_effects_raw_pending_holm.csv": "f3f45d1d3e6f418513ed13bb546e272e6bfcdf426d9ec0ceb2a1de8051818add",
+    "paired_patch_differences.csv": "330f388a79e5890361a7235c6ba9db2d3e2ed8ebcc685445ee72b6d868162b57",
+    "per_patch_metrics.csv": "ba0152060c3e12a7284d092ca1129d06849214636e8b7a1c8b8d8d562dc26839",
+    "per_roi_metrics.csv": "e0b6c2cf440cb531a8687860156aeee28c81e177729ea1d99a9888c0d265ccaf",
+    "pooled_metrics.csv": "909b52bb0340916fe3f6654c6478da3b647c849962ac0bec83befbad850489f3",
+    "prediction_inventory.csv": "8251ae558f563c19a53bbd253482056880d70df7d32afd0fd98e267e97df265e",
+    "terrain_definition_comparison.json": "1092e7f272a7e03091b0e6f3531ef445981c2f2a4f83623fa30441cd7e6c7841"
+  },
+  "parents": {
+    "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10C_baseline_evaluation/phase10C1_P3/attempt_20261207T111148652959Z/phase10C1_P3_completion_manifest.json": "16538392a4e34a32a38537f2497865a7de9a21356b9714546f8e20e9ae2994e2",
+    "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10C_baseline_evaluation/phase10C2A_P3b_source_inventory/attempt_20261207T112717259966Z/phase10C2A_P3b_inventory_manifest.json": "b8ec006d6c45e0653ae8b6d5d95aee90dea2f16d390662b1933c99ab049b34bf",
+    "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10C_baseline_evaluation/phase10C2B_P3b_guided_baselines/attempt_20261207T120056296924Z/phase10C2B_P3b_guided_manifest.json": "638c1f0dd11f362d92f6fa1e53eb3922adfebb85ed29f9585bfc33d73ea4c334",
+    "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10C_baseline_evaluation/phase10C2C_P3b_shallow_baseline/attempt_20261207T120931119936Z/phase10C2C_P3b_shallow_manifest.json": "4aa7ae50e5a4945df792c2f09b80058147c20328df826f06a3ed0e6c70578849"
+  },
+  "patch_rows": 25,
+  "roi_rows": 4,
+  "status": "P3B_SHALLOW_BASELINE_COMPLETE_PENDING_CONSOLIDATION",
+  "training_performed": false
+}

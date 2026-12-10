@@ -1,0 +1,43 @@
+{
+  "P3b_complete": false,
+  "P4_P5_deferred": true,
+  "baseline_models": 2,
+  "checkpoint_selection_changed": false,
+  "failed_gates": [],
+  "historical_sources": {
+    "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase7_hydrological_terrain_evaluation/baselines/phase7F_existing_protocolA/phase7_report/b4b_reproduction_summary.json": "4e18e8563bf03c810a906f86e8193b81c462378ed7faa3d8b5ff7ac1638c562a",
+    "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase9_sota_dem_optical_benchmark/phase9B_fdsr_dem/metrics/phase9B2_fdsr_per_patch_elevation_metrics_v3.csv": "011c910a193de3b1791e9d8ab4b5afcefbc86964cb82d938bd50789635d27865",
+    "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase9_sota_dem_optical_benchmark/phase9B_fdsr_dem/phase9B3_frozen_evaluation/reports/phase9B3_step2C_adapter_inventory.csv": "64c509a9b7786747ca149b43177a0f406df5e83428b2dfe6c8f04c19b3ab51b7",
+    "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase9_sota_dem_optical_benchmark/phase9B_fdsr_dem/phase9B3_frozen_evaluation/reports/phase9B3_step2C_test_only_adapter_manifest.json": "04bcb35f0fb067096f70262dc17dcbb58dd9b7250e9b082bf66855b71cfa4d48",
+    "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase9_sota_dem_optical_benchmark/phase9B_fdsr_dem/phase9B3_frozen_evaluation/runs/step3A_20260821T120328Z/metrics/phase9B3_fdsr_test_pooled_hydrological_metrics.json": "78ddfe09af5e8c7254429fdec664b5f01d72189ee1d97f64eb2a0234283a6d20",
+    "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase9_sota_dem_optical_benchmark/phase9B_fdsr_dem/phase9B3_frozen_evaluation/runs/step4D_20260821T124703Z/metrics/phase9B3_fdsr_test_pooled_terrain_metrics.json": "aaf66517c7b4385c5975253384bcd4b98850597e2c08347082d357993b2abe3c",
+    "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase9_sota_dem_optical_benchmark/phase9C_dctnet_dem/phase9C2C_frozen_test_evaluation/runs/phase9C2C_20260824T104452Z/reports/phase9C2C_frozen_test_evaluation_report.json": "2b3604de1dd6c32d0b12a48f342bff1cff1e39bde57a19de4f51aac8422a8d42",
+    "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase9_sota_dem_optical_benchmark/phase9C_dctnet_dem/phase9C2C_frozen_test_evaluation/runs/phase9C2C_20260824T104452Z/tables/phase9C2C_dctnet_test_per_patch_elevation_metrics.csv": "22f90a1f6b09ace0e7a1020c32b9e985601a419d5772a8fd894f5c71650f1664",
+    "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase9_sota_dem_optical_benchmark/phase9C_dctnet_dem/phase9C2C_frozen_test_evaluation/runs/phase9C2C_20260824T104452Z/tables/phase9C2C_prediction_inventory.csv": "aa330f99186c5ffb4142f1e911d3d2fcf81c8fbbf29c58b04573ac03d316ef8b",
+    "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase9_sota_dem_optical_benchmark/phase9C_dctnet_dem/phase9C3_frozen_terrain_hydrology/runs/phase9C3_20260824T111848Z/metrics/phase9C3_dctnet_test_pooled_hydrology_metrics.json": "870efb8b94043297fefba6404b9f277193690d81a12e7fe31d72c74c9a1563df",
+    "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase9_sota_dem_optical_benchmark/phase9C_dctnet_dem/phase9C3_frozen_terrain_hydrology/runs/phase9C3_20260824T111848Z/metrics/phase9C3_dctnet_test_pooled_terrain_metrics.json": "83688c6594701bd45383c94aeb87e9909e08b4dd46578ce29f2f617083412c28"
+  },
+  "holm_consolidation_pending": true,
+  "model_inference_performed": false,
+  "output_sha256": {
+    "evaluation_contract.json": "a3531bb7e6475e662b549b5113f137e9230fcac478d4a310a063d47735c6f48a",
+    "executed_evaluation.py": "939e9cfa961dd8883ca997f02ad19e0959caf79876cf017f8a23b5f75b04865f",
+    "gate_results.csv": "5d8f3dff7ab8d888927e525cccfc1ab8cb52f42cf139394e9ac6cf8b30c001ec",
+    "historical_metric_parity.csv": "4b25588ceb7d4aefd7cada18f2d99ad1784a72143179a0b7e6d31e80b652002b",
+    "paired_effects_raw_pending_holm.csv": "5d493b9b6ae006bfac671350d11e2a1c8e4ef58460de45b1419ac31e79cd7d0e",
+    "paired_patch_differences.csv": "c5ed22c49c7e6ecf970a5a642725347e435af8c8bc669d1a3d275cd8336af347",
+    "per_patch_metrics.csv": "be35542f5326739b92d47310e3004eeefae888c85402f73879bcf493cce6ce3b",
+    "per_roi_metrics.csv": "d50e459f5033764bfb68f7a8b64d75bc92f0ef2da7b116080b921d99e5129e8d",
+    "pooled_metrics.csv": "19923b75511ce794d2306fd17981a477a8bafcd93b66d363c172b0af8dfe5722",
+    "prediction_inventory.csv": "be76b7ceae60b0e95f0646c7434450a5804b82aaa03d95d21daeb1f34d93b02f",
+    "remaining_source_status.json": "a8ccabbcb1943a4277deae18c312ee4a0fb8f54a8a4234a85e8c27c34cfd9934"
+  },
+  "parents": {
+    "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10C_baseline_evaluation/phase10C1_P3/attempt_20261207T111148652959Z/phase10C1_P3_completion_manifest.json": "16538392a4e34a32a38537f2497865a7de9a21356b9714546f8e20e9ae2994e2",
+    "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10C_baseline_evaluation/phase10C2A_P3b_source_inventory/attempt_20261207T112717259966Z/phase10C2A_P3b_inventory_manifest.json": "b8ec006d6c45e0653ae8b6d5d95aee90dea2f16d390662b1933c99ab049b34bf"
+  },
+  "patch_rows": 50,
+  "roi_rows": 8,
+  "status": "P3B_GUIDED_BASELINES_COMPLETE_PENDING_CONSOLIDATION",
+  "training_performed": false
+}

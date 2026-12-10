@@ -1,0 +1,96 @@
+[
+  {
+    "path": "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10_0_preflight/phase10_0C1/attempt_20261206T121408226751Z/phase10_0C1_design_manifest.json",
+    "sha256": "368bd1a3108a7f45fd3bcd858c701414573531f6a33595eff99e76d1a01cf8ce",
+    "status": "DESIGN_REGISTERED_PENDING_IMPLEMENTATION_GATES"
+  },
+  {
+    "path": "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10_0_preflight/phase10_0C2A/attempt_20261206T122615255577Z/phase10_0C2A_core_manifest.json",
+    "sha256": "1fb8d35ba90810883f3945e369366fabc9ad15be5e6d14d25cbc96f38183ad78",
+    "status": "COMMON_CORE_PASS_PENDING_SMOKE_TEST"
+  },
+  {
+    "path": "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10_0_preflight/phase10_0C2B/attempt_20261206T123318964377Z/phase10_0C2B_smoke_manifest.json",
+    "sha256": "ffc643355793a436bbc9a619496950c628da6653c65511a82b797b59680ff5d7",
+    "status": "TRAINING_SMOKE_PASS_PENDING_EVALUATOR"
+  },
+  {
+    "path": "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10_0_preflight/phase10_0C2C1/attempt_20261206T124539978328Z/phase10_0C2C1_evaluator_manifest.json",
+    "sha256": "dc18ac5b2f27c5d2ea79d54fa284a95020d3858c9715dbeeda3faeda2268fbfd",
+    "status": "UNIFIED_EVALUATOR_ANCHOR_PASS_PENDING_RECONCILIATION"
+  },
+  {
+    "path": "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10_0_preflight/phase10_0C2C2/attempt_20261206T133003540367Z/phase10_0C2C2_reconciliation_manifest.json",
+    "sha256": "05b3f0fd8a8ce5cb8588db861550af1f7a21bf545bd29f15be2c9c510e10117a",
+    "status": "METRIC_PROVENANCE_PASS_PENDING_SOURCE_REVIEW"
+  },
+  {
+    "path": "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10_0_preflight/phase10_0C2C3/attempt_20261206T134415001442Z/phase10_0C2C3_aspect_manifest.json",
+    "sha256": "ae09bee3e13e09741bcf6b9ea713b9643a04e8ed5367bf9c0e811bb72e68da4e",
+    "status": "ASPECT_RECONCILIATION_PASS"
+  },
+  {
+    "path": "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10_0_preflight/phase10_0C2D2_R2/attempt_20261206T142704066236Z/phase10_0C2D2_R2_parity_manifest.json",
+    "sha256": "6e8ea2e471d4c0cbde87e648e184a3a18fd36a868b6c2b9deeb7493427cb93d6",
+    "status": "HISTORICAL_ARCHIVED_OFFSET_REPLAY_PASS"
+  },
+  {
+    "path": "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10_0_preflight/phase10_0C2D1/attempt_20261206T134830486332Z/phase10_0C2D1_recovery_manifest.json",
+    "sha256": "35c5a5a0ff2ebf629b0873fb334651491c0bcba32e9dd485ca7b1c1eea588767",
+    "status": "PREPROCESSING_INVENTORY_COMPLETE_PENDING_SOURCE_REVIEW"
+  },
+  {
+    "output_count": 10,
+    "path": "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10_0_preflight/phase10_0A/attempt_20261206T105716025704Z/phase10_0A_audit_manifest.json",
+    "sha256": "e5cf5ea91c791162bf00fd851578ecd2ea864db47e1c708bed0ef71d7028f7b7",
+    "status": "AUDIT_BLOCKED"
+  },
+  {
+    "output_count": 2,
+    "path": "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10_0_preflight/phase10_0A_R1/attempt_20261206T111545315941Z/phase10_0A_R1_completion_manifest.json",
+    "sha256": "05b6966500cef76d0afb58b6f3da1544264ed1c84647dea99cdd2c624ec4f6f0",
+    "status": "AUDIT_PASS_PENDING_PARITY"
+  },
+  {
+    "output_count": 84,
+    "path": "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10_0_preflight/phase10_0B1/attempt_20261206T111950791940Z/phase10_0B1_audit_manifest.json",
+    "sha256": "00876dc9bdeb8625a7d7b4b7784d58bb3c40421d22984d98c3cd1b846b62e33c",
+    "status": "SOURCE_INVENTORY_PASS_PENDING_REVIEW"
+  },
+  {
+    "output_count": 12,
+    "path": "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10_0_preflight/phase10_0B2/attempt_20261206T113208152728Z/phase10_0B2_parity_manifest.json",
+    "sha256": "c500f4b9fc5b503690c364edd8719007271849b2b58c0dd4e6db2ee4f2fbda76",
+    "status": "CHECKPOINT_PARITY_SCREEN_PASS_PENDING_REVIEW"
+  },
+  {
+    "output_count": 11,
+    "path": "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10_0_preflight/phase10_0B3A/attempt_20261206T113759373544Z/phase10_0B3A_audit_manifest.json",
+    "sha256": "d544dc6e8827c8aa1c7146d689e0c7731a32bcf5f139271e760f2647be065382",
+    "status": "ARCHIVED_ELEVATION_HYDROLOGY_PASS_PENDING_REVIEW"
+  },
+  {
+    "output_count": 17,
+    "path": "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10_0_preflight/phase10_0B3B/attempt_20261206T114936235257Z/phase10_0B3B_parity_manifest.json",
+    "sha256": "24bdf2aea18c66f4d02fb497803b099b34cce90064d74a8b6d5184ab58c4625d",
+    "status": "TERRAIN_PARITY_PASS"
+  },
+  {
+    "output_count": 8,
+    "path": "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10_0_preflight/phase10_0B4/attempt_20261206T115805973927Z/phase10_0B4_parity_manifest.json",
+    "sha256": "4d9f2233830dc3ecf9ee3e334e8212d33beaf1adb8decb89e0b5c9e8c663d95f",
+    "status": "BASELINE_ARCHIVE_PARITY_BLOCKED"
+  },
+  {
+    "output_count": 8,
+    "path": "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10_0_preflight/phase10_0B4_R1/attempt_20261206T120208052710Z/phase10_0B4_R1_parity_manifest.json",
+    "sha256": "4293137d079f54dc533e8b40d3117c81cb563941367652f3c27e8e54528ca191",
+    "status": "BASELINE_ARCHIVE_PARITY_BLOCKED"
+  },
+  {
+    "output_count": 7,
+    "path": "/content/drive/MyDrive/GDEMSR/DEM_SR_Track1/phase10_manuscript_revision_experiments/phase10_0_preflight/phase10_0B4_R2/attempt_20261206T120655204172Z/phase10_0B4_R2_parity_manifest.json",
+    "sha256": "93a2e31faf07055357f1ca718fe4f6072bbf443faa6d9a3344e64beff0107552",
+    "status": "BASELINE_ARCHIVE_PARITY_PASS"
+  }
+]

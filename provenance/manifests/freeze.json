@@ -1,0 +1,24 @@
+{
+  "P3_execution_authorized": false,
+  "authorized_runs": 15,
+  "design_sha256": "9ff5f11b386ce206858a4f1b39d7987edeeaa51cd258d64cc806604fcf563e88",
+  "failed_gates": [],
+  "output_sha256": {
+    "authorized_runs.csv": "f56868515c8ae09f8868641f36bfe665e3d7a8f2d3bf638cffd2d0bb53d1ffe6",
+    "common_core.py": "df8a07e8faeeffe89bf66d683ba2335c0122182c2c738ecba263e8044ef49ca3",
+    "execution_contract.json": "a6a98246a2a17759bccc4efb283a9c1e641afd97261f376087b228157fbdeebf",
+    "execution_runner.py": "675b73700a946c0fdaa6fa6e54ac2b239f8f1bff70f44111332f66200fd74a04",
+    "experimental_design.json": "9ff5f11b386ce206858a4f1b39d7987edeeaa51cd258d64cc806604fcf563e88",
+    "frozen_patch_hashes.csv": "bd365b3a1b3a3f67ddcf169ccabdfd394fc5e8d3ab518608be06355d3b54ca3b",
+    "gate_results.csv": "f0a864490e5c856283479859b3e0b98391ed7c822a9b9b6cf693a93380174d81",
+    "lineage.json": "bdf71383e4dc05c0f461f98f17195fca03ffaf1e6696a6c2d2ae3979ad6cbb27",
+    "nonoverlap_membership.csv": "53b348071a4f23ed623cc96245c594dd71ab683ed4cb802141e0450654228bc4",
+    "smoke_helpers.py": "03b5471677f1f96ceda8a4b3977027fc5cd7028e4d65c380f5ed3b8361a46b7b",
+    "unified_evaluator.py": "5f80860c6d66e3d4e4bc055939f1f5a6ec677d3998a3f9902c3e0043a1aec050"
+  },
+  "phase": "Phase-10.0C.3A",
+  "scientific_runs_started": 0,
+  "status": "P1_P2_TRAINING_CONTRACT_FROZEN",
+  "test_evaluation_authorized": false,
+  "training_authorized": true
+}

@@ -1,0 +1,16 @@
+model,seed
+dgrr_net,42
+without_naip,42
+without_terrain_derivatives,42
+global_only_conditioning,42
+local_only_conditioning,42
+dgrr_net,123
+without_naip,123
+without_terrain_derivatives,123
+global_only_conditioning,123
+local_only_conditioning,123
+dgrr_net,2026
+without_naip,2026
+without_terrain_derivatives,2026
+global_only_conditioning,2026
+local_only_conditioning,2026

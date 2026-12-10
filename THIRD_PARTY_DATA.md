@@ -13,7 +13,7 @@ The frozen preprocessing workflow uses:
 - USGS 3DEP 1 m DEM: `USGS/3DEP/1m`
 - NAIP imagery: `USDA/NAIP/DOQQ`
 
-The Phase-5 workflow selects the most recent available NAIP year for each
+The preprocessing workflow selects the most recent available NAIP year for each
 study ROI and constructs a yearly NAIP mosaic before export.
 
 ## Study regions
@@ -26,7 +26,7 @@ The four study regions are:
 - Dallas Trinity River
 
 Exact bounding boxes and UTM EPSG identifiers are provided in the companion
-supporting-data file `data/roi_manifest.csv`.
+Zenodo deposit file `metadata/roi_metadata.csv` (https://doi.org/10.5281/zenodo.25044551).
 
 ## Vertical calibration
 
